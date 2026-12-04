@@ -1,0 +1,25 @@
+Experimento de Validação — Física, Clima e Eventos (Interlagos)
+Configuração: 100 corridas | 58 voltas | 20 pilotos | track_temp=35.0 °C | dynamic_weather=True | sementes sequenciais: 2024 (1ª) a 2123 (última)
+Parâmetro ativo em sim/events.py: BASE_INCIDENT_INTENSITY_PER_M = 1.8e-07 /m
+
+  Corridas com transição de chuva         : 30 / 100
+  Total de incidentes (média/corrida)     : 361 (3.61)
+  Incidentes nas 5 zonas de frenagem      : 245 (67.9%)
+  Incidentes fora de frenagem             : 116 (32.1%)
+  Escape de asfalto -> Atraso ou VSC      : 86.0%
+  Escape de asfalto -> Safety Car         : 14.0%
+  Escape de brita -> Safety Car           : 62.3%
+  Média de Safety Car / VSC por corrida   : 0.80 / 0.83
+  Média de pit stops / corrida            : 38.7 (1.94/piloto)
+  Média de abandonos (DNF) / corrida      : 0.71
+
+Distribuição por zona de frenagem em Interlagos:
+  - S do Senna        :  84 (23.3%)
+  - Descida do Lago   :  70 (19.4%)
+  - Bico de Pato      :  42 (11.6%)
+  - Pinheirinho       :  27 ( 7.5%)
+  - Junção            :  22 ( 6.1%)
+
+Efeito da chuva (seco vs. úmido/molhado):
+  - Taxa por volta    : 0.058 inc/volta seca (311/5403) vs. 0.126 inc/volta molhada (50/397) [2.19x]
+  - Pit stops/corrida : 25.8 (secas, n=70) vs. 68.7 (chuva, n=30)
