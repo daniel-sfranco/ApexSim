@@ -7,7 +7,7 @@ de Markov), eliminando o viés de dessincronização de RNG entre execuções se
 
 Uso:
     PYTHONPATH=backend python3 backend/scripts/compare_dynamic_advantage.py
-    PYTHONPATH=backend python3 backend/scripts/compare_dynamic_advantage.py --races 200 --dynamic-weather
+    PYTHONPATH=backend python3 backend/scripts/compare_dynamic_advantage.py --races 200
 """
 
 from __future__ import annotations
@@ -240,26 +240,39 @@ def run_experiment(
         else:
             ties += 1
 
-    mode_label = "SC + Ruído + Clima Dinâmico (Markov)" if dynamic_weather else "SC + Ruído de Ritmo/Pit (Seco)"
-    print(f"\nCenário: {mode_label} | {num_races} corridas pareadas | {circuit} ({total_laps}v) | K={num_scenarios}")
+    mode_label = (
+        "SC + Ruído + Clima Dinâmico (Markov)"
+        if dynamic_weather
+        else "SC + Ruído de Ritmo/Pit (Seco)"
+    )
+    print(
+        f"\nCenário: {mode_label} | {num_races} corridas pareadas | "
+        f"{circuit} ({total_laps}v) | K={num_scenarios}"
+    )
     print("-" * 92)
     print(
         f"  Ganho médio do Monte Carlo (H - MC) : {statistics.mean(all_gains_s):+.2f}s "
-        f"(mediana={statistics.median(all_gains_s):+.2f}s, std={statistics.stdev(all_gains_s):.2f}s)"
+        f"(mediana={statistics.median(all_gains_s):+.2f}s, "
+        f"std={statistics.stdev(all_gains_s):.2f}s)"
     )
     if sc_only_gains_s:
+        sc_med = statistics.median(sc_only_gains_s)
         print(
             f"  Apenas provas com Safety Car (n={len(sc_only_gains_s):3d}): "
-            f"{statistics.mean(sc_only_gains_s):+.2f}s (mediana={statistics.median(sc_only_gains_s):+.2f}s)"
+            f"{statistics.mean(sc_only_gains_s):+.2f}s (mediana={sc_med:+.2f}s)"
         )
     if rain_only_gains_s:
+        rain_med = statistics.median(rain_only_gains_s)
         print(
             f"  Apenas provas com chuva     (n={len(rain_only_gains_s):3d}): "
-            f"{statistics.mean(rain_only_gains_s):+.2f}s (mediana={statistics.median(rain_only_gains_s):+.2f}s)"
+            f"{statistics.mean(rain_only_gains_s):+.2f}s (mediana={rain_med:+.2f}s)"
         )
+    mc_pct = mc_wins / num_races * 100
+    ties_pct = ties / num_races * 100
+    h_pct = h_wins / num_races * 100
     print(
         f"  Vitórias MC / Empates / Heurística  : {mc_wins} / {ties} / {h_wins} "
-        f"({mc_wins / num_races * 100:.1f}% / {ties / num_races * 100:.1f}% / {h_wins / num_races * 100:.1f}%)"
+        f"({mc_pct:.1f}% / {ties_pct:.1f}% / {h_pct:.1f}%)"
     )
     print(
         f"  Média de paradas por corrida        : Heurística={pits_h_total / num_races:.2f} vs "

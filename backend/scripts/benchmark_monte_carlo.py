@@ -108,18 +108,26 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Mede o tempo de execução de uma corrida completa com estratégia Monte Carlo."
     )
-    parser.add_argument("--circuit", default="interlagos", help="Slug do circuito (default: interlagos)")
+    parser.add_argument(
+        "--circuit", default="interlagos", help="Slug do circuito (default: interlagos)"
+    )
     parser.add_argument("--laps", type=int, default=58, help="Número de voltas (default: 58)")
-    parser.add_argument("--scenarios", type=int, default=64, help="Cenários K do Monte Carlo (default: 64)")
+    parser.add_argument(
+        "--scenarios", type=int, default=64, help="Cenários K do Monte Carlo (default: 64)"
+    )
     parser.add_argument("--seed", type=int, default=42, help="Seed inicial (default: 42)")
     parser.add_argument("--runs", type=int, default=1, help="Quantidade de execuções (default: 1)")
-    parser.add_argument("--weather", default="DRY", help="Clima inicial: DRY, DAMP, WET (default: DRY)")
+    parser.add_argument(
+        "--weather", default="DRY", help="Clima inicial: DRY, DAMP, WET (default: DRY)"
+    )
     parser.add_argument(
         "--dynamic-weather",
         action="store_true",
         help="Ativa clima dinâmico (Markov) durante a corrida e nos rollouts de Monte Carlo",
     )
-    parser.add_argument("--delta-time", type=float, default=0.5, help="Passo de tick em segundos (default: 0.5)")
+    parser.add_argument(
+        "--delta-time", type=float, default=0.5, help="Passo de tick em segundos (default: 0.5)"
+    )
     args = parser.parse_args()
 
     print(
@@ -161,7 +169,8 @@ def main() -> None:
         print(
             f"Resumo ({len(results)} execuções): "
             f"total médio={statistics.mean(totals):.3f}s "
-            f"(min={min(totals):.3f}s, max={max(totals):.3f}s, std={statistics.stdev(totals):.3f}s) | "
+            f"(min={min(totals):.3f}s, max={max(totals):.3f}s, "
+            f"std={statistics.stdev(totals):.3f}s) | "
             f"monte_carlo médio={statistics.mean(mcs):.3f}s"
         )
 

@@ -7,7 +7,7 @@ Roda corridas pareadas no `RaceEngine` (mesma seed, mesmo circuito, mesmo grid d
 
 Uso:
     PYTHONPATH=backend python3 backend/scripts/compare_dynamic_scenarios.py
-    PYTHONPATH=backend python3 backend/scripts/compare_dynamic_scenarios.py --seeds 10 --dynamic-weather
+    PYTHONPATH=backend python3 backend/scripts/compare_dynamic_scenarios.py --seeds 10
 """
 
 from __future__ import annotations
@@ -107,7 +107,9 @@ def _run_race(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Compara tempo total de corrida: Heurística vs. Monte Carlo em cenários dinâmicos."
+        description=(
+            "Compara tempo total de corrida: Heurística vs. Monte Carlo em cenários dinâmicos."
+        )
     )
     parser.add_argument("--circuit", default="interlagos")
     parser.add_argument("--laps", type=int, default=58)
@@ -190,9 +192,12 @@ def main() -> None:
             f"{statistics.mean(sc_race_gains_s):+.2f}s "
             f"(mediana={statistics.median(sc_race_gains_s):+.2f}s)"
         )
+    pits_h_avg = statistics.mean(pits_h_list)
+    pits_mc_avg = statistics.mean(pits_mc_list)
     print(
-        f"Diferença média no tempo do vencedor (H - MC): {statistics.mean(winner_gains_s):+.2f}s | "
-        f"Pits médios H={statistics.mean(pits_h_list):.1f} vs MC={statistics.mean(pits_mc_list):.1f}"
+        f"Diferença média no tempo do vencedor (H - MC): "
+        f"{statistics.mean(winner_gains_s):+.2f}s | "
+        f"Pits médios H={pits_h_avg:.1f} vs MC={pits_mc_avg:.1f}"
     )
 
 

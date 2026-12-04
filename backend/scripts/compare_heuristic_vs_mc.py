@@ -69,9 +69,13 @@ def main() -> None:
     )
     parser.add_argument("--circuit", default="interlagos", help="Circuito (default: interlagos)")
     parser.add_argument("--laps", type=int, default=58, help="Total de voltas (default: 58)")
-    parser.add_argument("--temp", type=float, default=32.0, help="Temperatura da pista °C (default: 32.0)")
+    parser.add_argument(
+        "--temp", type=float, default=32.0, help="Temperatura da pista °C (default: 32.0)"
+    )
     parser.add_argument("--scenarios", type=int, default=64, help="Cenários K do MC (default: 64)")
-    parser.add_argument("--seeds", type=int, default=10, help="Quantidade de seeds do MC (default: 10)")
+    parser.add_argument(
+        "--seeds", type=int, default=10, help="Quantidade de seeds do MC (default: 10)"
+    )
     args = parser.parse_args()
 
     track_map = TrackMap.load(args.circuit)
@@ -126,12 +130,18 @@ def main() -> None:
         f"K={args.scenarios} | seeds={args.seeds}"
     )
     print("=" * 96)
-    print(f"Convergência com ruído zerado (deg/pit/SC=0): divergência média = {statistics.mean(det_diffs):.2f} voltas")
+    print(
+        "Convergência com ruído zerado (deg/pit/SC=0): "
+        f"divergência média = {statistics.mean(det_diffs):.2f} voltas"
+    )
     print("=" * 96)
 
     for comp in compounds:
         print(f"\nComposto inicial: {comp.upper()}")
-        print(f"{'Equipe':<14} {'Aggr':>5} {'Heurística (voltas)':<24} {'MC médio 1ª parada':>19} {'|Diff| média':>14}")
+        print(
+            f"{'Equipe':<14} {'Aggr':>5} {'Heurística (voltas)':<24} "
+            f"{'MC médio 1ª parada':>19} {'|Diff| média':>14}"
+        )
         print("-" * 82)
 
         for team, aggr in sorted(teams.items(), key=lambda x: -x[1]):
@@ -171,7 +181,7 @@ def main() -> None:
                     signed_diffs_first.append(diff)
                     diffs_by_compound[comp].append(abs(diff))
 
-                    for (hl, _), (ml, _) in zip(h_pits, m_pits):
+                    for (hl, _), (ml, _) in zip(h_pits, m_pits, strict=False):
                         abs_diffs_all.append(abs(ml - hl))
 
             h_str = ", ".join(f"L{lap}->{c[0].upper()}" for lap, c in h_pits) or "nenhuma"
@@ -186,8 +196,11 @@ def main() -> None:
     print(f"  Mediana (|diff|)           : {statistics.median(abs_diffs_first):.2f} voltas")
     print(f"  Mín / Máx (|diff|)         : {min(abs_diffs_first)} / {max(abs_diffs_first)} voltas")
     print(f"  Viés médio com sinal (MC-H): {statistics.mean(signed_diffs_first):+.2f} voltas")
-    print(f"  Mesma qtde de paradas      : {same_stop_count}/{total_cases} ({same_stop_count / total_cases * 100:.1f}%)")
-    print(f"  Divergência média (todas paradas pareadas): {statistics.mean(abs_diffs_all):.2f} voltas")
+    same_pct = same_stop_count / total_cases * 100
+    print(f"  Mesma qtde de paradas      : {same_stop_count}/{total_cases} ({same_pct:.1f}%)")
+    print(
+        f"  Divergência média (todas paradas pareadas): {statistics.mean(abs_diffs_all):.2f} voltas"
+    )
     print("\nPor composto inicial (|diff| média da 1ª parada):")
     for comp in compounds:
         vals = diffs_by_compound[comp]
