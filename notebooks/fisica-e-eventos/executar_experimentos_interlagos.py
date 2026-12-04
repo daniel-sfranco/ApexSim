@@ -1,7 +1,7 @@
 """Script reproduzível do experimento de validação de Física, Clima e Eventos em Interlagos.
 
 Executa 100 corridas completas em Interlagos (58 voltas, 20 pilotos, 35,0 °C, largada seca,
-sementes 2024..2123) no `RaceEngine` integrado à física, ao clima dinâmico por cadeia de Markov
+com uma semente determinística por corrida — de 2024 na primeira até 2123 na última) no `RaceEngine` integrado à física, ao clima dinâmico por cadeia de Markov
 e ao otimizador de estratégia Monte Carlo, salvando automaticamente o resumo em
 `resultados_experimento_interlagos.txt` e o gráfico em `validacao_mapa_calor_motor_completo.png`.
 
@@ -325,7 +325,8 @@ def format_summary(s: dict[str, Any], *, seed_start: int) -> str:
         "Experimento de Validação — Física, Clima e Eventos (Interlagos)",
         (
             f"Configuração: {s['n_races']} corridas | {N_LAPS} voltas | {N_DRIVERS} pilotos | "
-            f"track_temp={TRACK_TEMP_C:.1f} °C | dynamic_weather=True | seeds={seed_start}..{seed_end}"
+            f"track_temp={TRACK_TEMP_C:.1f} °C | dynamic_weather=True | "
+            f"sementes sequenciais: {seed_start} (1ª) a {seed_end} (última)"
         ),
         f"Parâmetro ativo em sim/events.py: BASE_INCIDENT_INTENSITY_PER_M = {BASE_INCIDENT_INTENSITY_PER_M:.1e} /m",
         "",

@@ -1,5 +1,5 @@
 Experimento de Validação — Física, Clima e Eventos (Interlagos)
-Configuração: 100 corridas | 58 voltas | 20 pilotos | track_temp=35.0 °C | dynamic_weather=True | seeds=2024..2123
+Configuração: 100 corridas | 58 voltas | 20 pilotos | track_temp=35.0 °C | dynamic_weather=True | sementes sequenciais: 2024 (1ª) a 2123 (última)
 Parâmetro ativo em sim/events.py: BASE_INCIDENT_INTENSITY_PER_M = 1.8e-07 /m
 
   Corridas com transição de chuva         : 30 / 100
